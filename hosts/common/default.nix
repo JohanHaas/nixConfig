@@ -17,6 +17,7 @@
     ltrace
 
     openvpn
+    config.boot.kernelPackages.kernel.dev
   ];
 
   nix.settings.trusted-users = [ "root" "johan" ];
@@ -30,6 +31,11 @@
   boot.loader.timeout = 0;
   boot.loader.efi.canTouchEfiVariables = true;
 
+
+  system.activationScripts.kernelModulesLink = ''
+    ln -sfn /run/current-system/kernel-modules/lib/modules /lib/modules
+  '';
+
   hardware.enableAllFirmware = true;
   services.fstrim.enable = true; 
   hardware.enableRedistributableFirmware = true; 
@@ -37,6 +43,9 @@
   networking.networkmanager = {
     enable = true;
   };
+
+  services.resolved.enable = true;
+
 
 
   time.timeZone = "Europe/Berlin";
@@ -53,6 +62,9 @@
     LC_TIME = "de_DE.UTF-8";
   };
   console.keyMap = "de";
+
+  services.xserver.xkb.layout = "de";
+  services.xserver.xkb.options = "caps:escape";
 
   nixpkgs.config.allowUnfree = true;
 
@@ -71,6 +83,8 @@
   };
 
   programs.zsh.enable = true;
+
+  services.tailscale.enable = true;
 
   services.pipewire = {
     enable = true;

@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "hal-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793112568,
+        "narHash": "sha256-Hhdw3RH9PmwqWsj9+AXUM+Y4WdS5Rg7/FJQiCDZX0Yo=",
+        "owner": "JohanHaas",
+        "repo": "hal",
+        "rev": "e3185beef3e93386c00056c73c3142845120d876",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JohanHaas",
+        "repo": "hal",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1792773339,
+        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "hal-src": "hal-src",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

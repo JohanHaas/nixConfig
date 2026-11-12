@@ -25,6 +25,10 @@
     distrobox
   ];
 
+  networking.hosts = {
+    "10.100.1.149" = [ "docs.forsee.mpi-sp.org" ];
+  };
+
   virtualisation.virtualbox.host.enable = true;
   users.extraGroups.vboxusers.members = [ "johan" ];
 
@@ -65,7 +69,6 @@
     defaultSession = "niri";
   };
 
-  services.tailscale.enable = true;
 
   #services.xserver = {
   #  enable = true;

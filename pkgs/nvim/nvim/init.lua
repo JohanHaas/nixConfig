@@ -20,8 +20,12 @@ require("plugins.neoTree")
 
 require("plugins.autopairs")
 
+require("plugins.autotag")
+
 require("plugins.vimtex")
 
 require("plugins.luasnip")
 
 require("plugins.treesitter")
+
+require("plugins.gitsigns")

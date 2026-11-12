@@ -4,6 +4,9 @@ local opt = vim.opt
 opt.number = true
 opt.relativenumber = true
 
+--always show sign column (no shifting when diagnostics appear)
+opt.signcolumn = "yes"
+
 --clipboard to system
 opt.clipboard = "unnamedplus"
 
@@ -32,9 +35,12 @@ local tab_settings = {
     ["nix"] = 2,
 	["sh"] = 2,
 	["rs"] = 2,
+    ["js"] = 2,
 	["ts"] = 2,
 	["typescriptreact"] = 2,
 	["css"] = 2,
+    ["html"] = 2,
+    ["ocaml"] = 2,
 }
 
 vim.api.nvim_create_autocmd("FileType", {

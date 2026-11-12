@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "HAL": {
+      "inputs": {
+        "hal-src": "hal-src",
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "path": "pkgs/HAL",
+        "type": "path"
+      },
+      "original": {
+        "path": "pkgs/HAL",
+        "type": "path"
+      },
+      "parent": []
+    },
     "ags": {
       "inputs": {
         "astal": "astal",
@@ -25,7 +40,7 @@
     "agsConfig": {
       "inputs": {
         "ags": "ags",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1760103618,
@@ -245,6 +260,22 @@
         "type": "gitlab"
       }
     },
+    "hal-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793567652,
+        "narHash": "sha256-yFbMfbzNKnXwvxeVE5lDtBlrZiyjCqBMHumGw1lQy1A=",
+        "owner": "emsec",
+        "repo": "hal",
+        "rev": "acaa6651c99e3d66b51c07483e326b27561552dc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "emsec",
+        "repo": "hal",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -267,7 +298,7 @@
     },
     "niri": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs_3",
         "rust-overlay": "rust-overlay"
       },
       "locked": {
@@ -286,7 +317,7 @@
     },
     "niri-config": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_4",
         "wallpapers": "wallpapers"
       },
       "locked": {
@@ -317,6 +348,22 @@
     },
     "nixpkgs": {
       "locked": {
+        "lastModified": 1792773339,
+        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
         "lastModified": 1756266583,
         "narHash": "sha256-cr748nSmpfvnhqSXPiCfUPxRz2FJnvf/RjJGvFfaCsM=",
         "owner": "nixos",
@@ -331,7 +378,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1757967192,
         "narHash": "sha256-/aA9A/OBmnuOMgwfzdsXRusqzUpd8rQnQY8jtrHK+To=",
@@ -347,7 +394,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1763678758,
         "narHash": "sha256-+hBiJ+kG5IoffUOdlANKFflTT5nO3FrrR2CA3178Y5s=",
@@ -363,7 +410,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1770562336,
         "narHash": "sha256-ub1gpAONMFsT/GU2hV6ZWJjur8rJ6kKxdm9IlCT0j84=",
@@ -379,7 +426,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1768305791,
         "narHash": "sha256-AIdl6WAn9aymeaH/NvBj0H9qM+XuAuYbGMZaP0zcXAQ=",
@@ -422,7 +469,7 @@
     },
     "nvim-config": {
       "inputs": {
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
         "path": "pkgs/nvim",
@@ -436,6 +483,7 @@
     },
     "root": {
       "inputs": {
+        "HAL": "HAL",
         "agsConfig": "agsConfig",
         "disko": "disko",
         "firefox-addons": "firefox-addons",
@@ -443,7 +491,7 @@
         "niri": "niri",
         "niri-config": "niri-config",
         "nixos-hardware": "nixos-hardware",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_5",
         "nvim-config": "nvim-config",
         "stylix": "stylix"
       }

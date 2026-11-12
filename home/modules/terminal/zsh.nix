@@ -20,6 +20,8 @@
     enableCompletion = true;
 
     initExtra = ''
+      bindkey -e
+
       PROMPT="%F{red}%~%f %F{magenta}>%f "
       PS2="> "
 

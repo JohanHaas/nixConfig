@@ -18,6 +18,7 @@
     niri-config.url = "path:pkgs/niri-config";
     nvim-config.url = "path:pkgs/nvim";
     agsConfig.url = "github:JohanHaas/agsConfig";
+    HAL.url = "path:pkgs/HAL";
 
     niri.url = "github:YaLTeR/niri";
 
@@ -38,6 +39,8 @@
     home-manager,
     ...
   }:
+
+
   let
     helpers = import ./lib/helpers.nix { inherit inputs nixpkgs home-manager self; };
   in {

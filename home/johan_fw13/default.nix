@@ -6,10 +6,6 @@
 }: 
 let
   python-with-pkgs = pkgs.python3.withPackages (ps: with ps; [
-    vtk
-    pyvista
-    numpy
-
     black
     pyyaml
     sympy
@@ -21,6 +17,7 @@ let
     numpy
     hypothesis
     pytest
+    numba
   ]);
 in
 {
@@ -78,10 +75,7 @@ in
 
     go
     
-    ocaml
-    dune
     opam
-    ocamlPackages.lsp
     gmp
     pkg-config
 
@@ -90,6 +84,16 @@ in
     arduino-ide
 
     sops
+
+    wireguard-tools
+
+    zoom-us
+
+    inkscape
+
+    inputs.HAL.packages.x86_64-linux.default
+
+    libreoffice 
   ];
 
   home.sessionVariables = {
@@ -110,49 +114,61 @@ in
     enable = true;
 
     matchBlocks = {
-      # Schluessel "ssh github" kommt aus Vaultwarden ueber den rbw-Agent.
       "github.com" = {
         hostname = "github.com";
         user = "git";
-      };
-
-      "vps" = {
-        hostname = "159.69.23.42";
-        user = "admin";
-        identityFile = "~/.ssh/admin";
         identitiesOnly = true;
+        identityFile = toString (pkgs.writeText "github-key.pub"
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEGBgJmEUO5/TeX43i1UO1X3sKFe7AabJJcnIvkdXYyO\n");
       };
 
-      "home" = {
+      "gateway" = {
+        hostname = "100.64.0.2";
+        user = "admin";
+      };
+
+      "gle.mpi-sp.org" = {
+        port = 2222;
+        user = "git";
+        identitiesOnly = true;
+        identityFile = toString (pkgs.writeText "mpi-key.pub"
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAMGMnQdMdfgSUV6G3yrjhE8DGDqBuaTUUrzqvA48iSf\n");
+      };
+      "homelab" = {
         hostname = "100.64.0.1";
         user = "admin";
-        identityFile = "~/.ssh/admin-home";
-        identitiesOnly = true;
       };
+      "docs" = {
+        user="johan.haas";
+        hostname = "10.100.1.149";
+        identitiesOnly = true;
+        identityFile = toString (pkgs.writeText "mpi-key.pub"
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIChmhKmKA50RPFOKpOBLm+3MjBeQnWcqes5QaC867IEr\n");
+      };
+
+      "celab.mpi-sp.org" = {
+        port = 2222;
+        user = "johan.haas";
+        identitiesOnly = true;
+        identityFile = toString (pkgs.writeText "mpi-key.pub"
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGSgzkKOm2zQXgUT5dE9SmKGBbgcWI6K6qnCggQ09wjw\n");
+      };
+
+      "mpi-x86" = {
+        hostname = "10.83.0.62";
+        user = "root";
+        extraOptions = {
+          ProxyJump = "celab.mpi-sp.org";
+        };
+        identitiesOnly = true;
+        identityFile = toString (pkgs.writeText "mpi-key.pub"
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGSgzkKOm2zQXgUT5dE9SmKGBbgcWI6K6qnCggQ09wjw\n");
+      };
+
       "gitlab.ruhr-uni-bochum.de" = {
         hostname = "gitlab.ruhr-uni-bochum.de";
         identityFile = "~/.ssh/gitlabRUB";
       };
-    };
-
-    # SSH-Schluessel kommen aus Vaultwarden ueber den Agent von rbw. Der Agent
-    # kennt das Terminal nicht, aus dem ssh aufgerufen wird; deshalb vorher
-    # hier entsperren, damit die Abfrage im aktuellen Terminal erscheint.
-    # stdin/stderr sind bei Match exec (und unter git) nicht am Terminal; das
-    # steuernde Terminal (ps -o tty=, z. B. pts/3) erbt ssh aber immer.
-    extraConfig = ''
-      Match exec "rbw unlocked 2>/dev/null || { set -- $(ps -o tty= -p $$); case $1 in pts/*|tty*) RBW_TTY=/dev/$1 rbw unlock;; esac; }; true"
-        IdentityAgent ''${XDG_RUNTIME_DIR}/rbw/ssh-agent-socket
-    '';
-  };
-
-  programs.rbw = {
-    enable = true;
-    settings = {
-      email = "mail@johanhaas.de";
-      base_url = "https://vault.johanhaas.de";
-      pinentry = pkgs.pinentry-curses;
-      lock_timeout = 3600;
     };
   };
 

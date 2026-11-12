@@ -17,6 +17,7 @@ cmp.setup({
 
     sources = {
         { name = "nvim_lsp" },
+        { name = "nvim_lsp_signature_help" },
         { name = "buffer" },
         { name = "path" },
     },
@@ -25,4 +26,3 @@ cmp.setup({
         max_view_entries = 20,
     },
 })
-

@@ -22,8 +22,9 @@ cost() {
   tmp2=$(mktemp)
   {
     set +m
-    npx ccusage@latest claude monthly --since $(date +%Y%m) > "$tmp1" 2>/dev/null &
-    npx ccusage@latest claude daily --since $(date +%Y%m%d) > "$tmp2" 2>/dev/null &
+    # Fest gepinnt: @latest liefe bei jedem Start ungeprueft mit.
+    npx ccusage@20.0.20 claude monthly --since $(date +%Y%m) > "$tmp1" 2>/dev/null &
+    npx ccusage@20.0.20 claude daily --since $(date +%Y%m%d) > "$tmp2" 2>/dev/null &
     wait > /dev/null 2>/dev/null
   }
 
@@ -36,3 +37,4 @@ claude() {
   command claude "$@"
 }
 
+eval $(opam env)

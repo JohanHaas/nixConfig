@@ -26,7 +26,6 @@
 
         installPhase = ''
           mkdir -p $out
-
           cp -r $src/nvim/* $out/
         '';
       };
@@ -43,6 +42,20 @@
         texlivePackages.enumitem
         texlab
         zathura
+
+        gopls
+        gofumpt
+
+        clang-tools
+
+        pyright
+
+        rust-analyzer
+
+        ocamlPackages.ocaml-lsp
+
+        typescript-language-server
+        vscode-langservers-extracted
       ];
 
       programs.neovim = {
@@ -51,11 +64,14 @@
         vimAlias = true;
 
         plugins = with pkgs.vimPlugins; [
-          #lsp
+          #lsp - env
           nvim-lspconfig
           nvim-cmp
-          luasnip
+          cmp-nvim-lsp-signature-help
           cmp-nvim-lsp
+          
+          #lsp - packages
+          luasnip
 
           #filesystem
           neo-tree-nvim
@@ -66,13 +82,15 @@
           
           #autopairs
           nvim-autopairs
-          luasnip
+          nvim-ts-autotag
 
           #treesitter
           nvim-treesitter.withAllGrammars
 
+          #git
+          gitsigns-nvim
+
           vimtex
-          
         ];
       };
     };
