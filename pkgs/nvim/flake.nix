@@ -87,10 +87,17 @@
           #treesitter
           nvim-treesitter.withAllGrammars
 
+          #navigation
+          harpoon2
+          plenary-nvim
+
           #git
           gitsigns-nvim
 
           vimtex
+
+          #markdown
+          render-markdown-nvim
         ];
       };
     };

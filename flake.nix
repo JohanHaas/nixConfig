@@ -65,6 +65,7 @@
     homeConfigurations = {
       "johan@fw13" = helpers.mkHome { name = "fw13"; };
       "johan@desktop" = helpers.mkHome { name = "desktop"; };
+      "Johan@fedora" = helpers.mkHome { name = "fedora"; };
     };
   };
 }

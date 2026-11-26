@@ -29,3 +29,5 @@ require("plugins.luasnip")
 require("plugins.treesitter")
 
 require("plugins.gitsigns")
+
+require("plugins.harpoon")
